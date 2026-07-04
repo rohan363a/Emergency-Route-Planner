@@ -1,0 +1,152 @@
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  background: #f5f7fb;
+  color: #1b1f23;
+}
+header {
+  background: linear-gradient(90deg, #c62828, #ef5350);
+  color: white;
+  padding: 18px 24px;
+}
+header .brand {
+  font-weight: 800;
+  font-size: 20px;
+}
+header .subtitle {
+  font-size: 13px;
+  opacity: .95;
+}
+.container {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1.5fr 3fr;   /* left small, right big */
+  max-width: 1800px;               /* make whole layout wider */
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+}
+.controls h2, .editor h2 { margin: 8px 0 12px; }
+h3 { margin: 6px 0 12px; }
+.form-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+label { font-size: 13px; font-weight: 600; color: #374151; }
+select, input[type="text"] {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+}
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform .02s ease-in-out, box-shadow .2s ease-in-out, background .2s;
+  background: #c62828;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(198,40,40,.25);
+}
+button:hover { transform: translateY(-1px); }
+button.secondary { background: #374151; box-shadow: 0 6px 16px rgba(55,65,81,.2); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.row-actions { margin-top: 10px; display: flex; gap: 10px; }
+
+.result {
+  margin-top: 10px;
+  font-weight: 700;
+  padding: 10px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+  color: #065f46;
+}
+
+.canvas-card { padding: 0; overflow: hidden; }
+.canvas-hint {
+  padding: 10px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #374151;
+  background: #f9fafb;
+}
+#map {
+  width: 100%;
+  height: 100vh;   /* use most of the screen height */
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #f7fafc,
+      #f7fafc 40px,
+      #f9fbff 40px,
+      #f9fbff 80px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      #f7fafc,
+      #f7fafc 40px,
+      #f9fbff 40px,
+      #f9fbff 80px
+    );
+}
+
+.node {
+  fill: #f3f4f6;
+  stroke: #111827;
+  stroke-width: 2;
+}
+.node.highlight { fill: #a7f3d0; }
+.edge {
+  stroke: #9ca3af;
+  stroke-width: 3;
+}
+.edge.highlight {
+  stroke: #ef4444;
+  stroke-width: 5;
+}
+.node-label {
+  font-size: 12px;
+  text-anchor: middle;
+  /*dominant-baseline: central;*/
+  pointer-events: none;
+  user-select: none;
+}
+footer {
+  max-width: 1200px;
+  margin: 12px auto 40px;
+  padding: 0 16px;
+  color: #6b7280;
+  font-size: 12px;
+}
+/* Overlay group that draws directional arrows for the chosen path */
+.arrow-edge {
+  stroke: #ef4444;
+  stroke-width: 5;
+  fill: none;
+  marker-end: url(#arrowhead-red);
+}
+
+/* Number badges that show step order along the path */
+.step-label {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #ef4444;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+@media (max-width: 980px) {
+  .container { grid-template-columns: 1fr; }
+}

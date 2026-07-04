@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Emergency Route Planner — BFS (Flask)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="brand">🚑 Emergency Route Planner</div>
+    <div class="subtitle">BFS shortest path on an unweighted road graph</div>
+  </header>
+
+  <main class="container">
+    <section class="left">
+      <div class="card controls">
+        <h2>Find Shortest Route</h2>
+        <div class="form-row">
+          <label>Start</label>
+          <select id="start"></select>
+        </div>
+        <div class="form-row">
+          <label>Destination</label>
+          <select id="goal"></select>
+        </div>
+        <button id="btn-bfs">Find Route</button>
+        <div id="result" class="result">Route: —</div>
+      </div>
+
+      <div class="card editor">
+        <h2>Edit Map</h2>
+        <div class="grid-2">
+          <div class="form-row">
+            <label>New Node Name</label>
+            <input type="text" id="node-name" placeholder="e.g., A1">
+          </div>
+          <div class="form-row">
+            <label style="visibility:hidden">.</label>
+            <button id="btn-node-mode">Click on map to place</button>
+          </div>
+        </div>
+
+        
+
+        <div class="grid-2">
+          <div class="form-row">
+            <label>Road A</label>
+            <select id="edge-a"></select>
+          </div>
+          <div class="form-row">
+            <label>Road B</label>
+            <select id="edge-b"></select>
+          </div>
+        </div>
+        <button id="btn-add-edge">Add Road A↔B</button>
+
+        <div class="row-actions">
+          <button id="btn-reset" class="secondary">Reset Demo Map</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Why BFS over DFS?</h3>
+        <p>BFS explores neighbors in expanding layers from the start node. On an unweighted road graph,
+          this guarantees the <strong>fewest hops</strong> path and provides predictable performance.
+          DFS can dive deep down a wrong branch, doesn’t guarantee the shortest route, and may take longer
+          before finding any solution in time-critical situations.</p>
+      </div>
+
+      <div class="card">
+        <h3>Adjacency List</h3>
+        <pre id="adj"></pre>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="card canvas-card">
+        <div class="canvas-hint">
+          <span id="mode-indicator">Click “Click on map to place” to add a node.</span>
+        </div>
+        <svg id="map" viewBox="0 0 700 560">
+          <defs>
+            <marker id="arrowhead-red" viewBox="0 0 10 10" refX="10" refY="5"markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+             <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"></path>
+            </marker>
+          </defs>
+                <!-- your edges + nodes are drawn here -->
+        </svg>
+      </div>
+      <div id="result" class="result">Route: —</div>
+      <p id="reason" style="margin:8px 0 0;color:#374151;">
+      </p>
+ <svg id="map" viewBox="0 0 700 560">
+  <defs>
+    <marker id="arrowhead-red" viewBox="0 0 10 10" refX="10" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"></path>
+    </marker>
+  </defs>
+  <!-- your edges + nodes are drawn here -->
+</svg> 
+
+    </section>
+  </main>
+
+  <footer>
+    <span>Flask + Vanilla JS • BFS on unweighted graphs</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  <script>
+    const map = document.getElementById("map");
+    
+    // Toggle fullscreen when clicked
+    /*map.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        map.requestFullscreen().catch(err => {
+          console.error(`Error attempting fullscreen: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    });*/
+    </script>
+    
+</body>
+</html>
